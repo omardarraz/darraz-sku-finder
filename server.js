@@ -776,6 +776,11 @@ app.get('/api/catalog', rateLimit(120, 'cat'), async (req, res) => {
   }
 });
 
+
+app.post('/api/admin/verify', rateLimit(20, 'admver'), requireAdminToken, (req, res) => {
+  return res.json({ ok: true });
+});
+
 app.post('/api/sync', rateLimit(10, 'sync'), requireAdminToken, (req, res) => {
   if (!syncState.running) {
     runManualSyncWithProgress();
@@ -1245,5 +1250,5 @@ app.get('/api/verify-live', rateLimit(60, 'ver'), async (req, res) => {
 
 
 app.listen(PORT, () => {
-  console.log(`DARRAZ.ONLINE SKU TERMINAL v4.9.4 -> http://localhost:${PORT}`);
+  console.log(`DARRAZ.ONLINE SKU TERMINAL v4.9.7 -> http://localhost:${PORT}`);
 });
